@@ -10,7 +10,17 @@ INSTALLED_APPS=['django.contrib.contenttypes','django.contrib.staticfiles','rest
 MIDDLEWARE=['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.middleware.clickjacking.XFrameOptionsMiddleware']
 ROOT_URLCONF='config.urls'
 WSGI_APPLICATION='config.wsgi.application'
-DATABASES={'default':{'ENGINE':'django.db.backends.sqlite3','NAME':BASE_DIR/'runtime'/'django.sqlite3'}}
+RUNTIME_DIR = Path(os.getenv(
+    "CLAIMLENS_RUNTIME", str(BASE_DIR / "runtime")
+))
+RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": RUNTIME_DIR / "django.sqlite3",
+    }
+}
 SESSION_ENGINE='django.contrib.sessions.backends.signed_cookies'
 SESSION_COOKIE_HTTPONLY=True
 SESSION_COOKIE_SAMESITE='Lax'
@@ -29,3 +39,12 @@ REST_FRAMEWORK={'DEFAULT_AUTHENTICATION_CLASSES':[], 'DEFAULT_PERMISSION_CLASSES
 DATA_UPLOAD_MAX_MEMORY_SIZE=16384
 SECURE_CONTENT_TYPE_NOSNIFF=True
 X_FRAME_OPTIONS='DENY'
+
+# GitHub Codespaces development configuration
+if os.getenv("CODESPACE_NAME"):
+    codespace_host = (
+        f"{os.environ['CODESPACE_NAME']}-8000."
+        f"{os.environ['GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN']}"
+    )
+    ALLOWED_HOSTS.append(codespace_host)
+    CSRF_TRUSTED_ORIGINS = [f"https://{codespace_host}"]

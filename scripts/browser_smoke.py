@@ -16,7 +16,7 @@ def run(django=False,screenshots=None):
     with tempfile.TemporaryDirectory() as runtime:
         env={**os.environ,'CLAIMLENS_RUNTIME':runtime,'CLAIMLENS_MODE':'offline'}
         cmd=[sys.executable,'manage.py','runserver',f'127.0.0.1:{port}','--noreload'] if django else [sys.executable,'-m','scripts.preview','--port',str(port)]
-        server=subprocess.Popen(cmd,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        server = subprocess.Popen(cmd, env=env)
         try:
             url=f'http://127.0.0.1:{port}'
             for _ in range(60):
