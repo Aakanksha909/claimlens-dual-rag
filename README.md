@@ -6,6 +6,12 @@ The dataset is entirely fictional: 12 claims across Indian cities, two sample po
 
 [Architecture](assets/architecture.svg) · [Sample review output](assets/sample-review.html) · [Example API response](assets/example-response.json) · [Evaluation results](assets/evaluation.json) · [Engineering notes](docs/engineering-decisions.md)
 
+## Application preview
+
+![ClaimLens desktop workspace](assets/dashboard.png)
+
+[View mobile layout](assets/mobile.png)
+
 ## What the workspace does
 
 - Browse and filter the claims queue; inspect the selected claim and its policy.
@@ -92,7 +98,14 @@ python -m playwright install chromium
 python -m scripts.browser_smoke --django --screenshots assets
 ```
 
-Current local evidence: **48 core tests passed**, **21/21 fixed offline evaluation checks passed**, and the standard-library HTTP smoke test passed. The Django test module was skipped because the environment could not install Django/DRF. Chromium navigation was blocked by the environment; screenshots and browser validation are pending. GitHub Actions includes the Django integration and browser checks, but hosted CI, Docker build and live OpenAI requests have not been verified. See [validation notes](docs/validation.md) for scope and limitations.
+Validation results: 52 automated tests passed, including
+Django REST Framework integration tests. All 21 offline
+evaluation checks passed. Django browser testing, desktop
+and mobile layouts, and GitHub Actions CI were successfully
+validated.
+
+Live OpenAI integration and Docker build validation remain
+pending.
 
 A local-development Dockerfile is included (`docker build -t claimlens .` then `docker run --rm -p 127.0.0.1:8000:8000 claimlens`). It is not a production deployment recipe.
 
