@@ -1,0 +1,177 @@
+{
+  "claim_id": "CLM-2026-0001",
+  "route": [
+    "policy",
+    "claims"
+  ],
+  "findings": [
+    {
+      "title": "Document checklist",
+      "text": "Not received: incident photos.",
+      "citations": [
+        "MOT-STD-01/documents",
+        "CLM-2026-0001/documents"
+      ]
+    },
+    {
+      "title": "Notification window",
+      "text": "Reported after 20 hours; policy window is 48 hours. Within the stated window.",
+      "citations": [
+        "MOT-STD-01/notification",
+        "CLM-2026-0001/incident"
+      ]
+    },
+    {
+      "title": "Recorded repair estimate",
+      "text": "₹2,85,000; vehicle IDV ₹6,60,000. This is a provisional estimate, not an approved payment.",
+      "citations": [
+        "CLM-2026-0001/estimate"
+      ]
+    },
+    {
+      "title": "Surveyor assessment",
+      "text": "Estimate exceeds ₹50,000. Surveyor report is not recorded as received.",
+      "citations": [
+        "MOT-STD-01/settlement",
+        "CLM-2026-0001/estimate",
+        "CLM-2026-0001/documents"
+      ]
+    },
+    {
+      "title": "Policy deductible",
+      "text": "₹2,000 compulsory deductible for each admissible own-damage event. No payment calculated.",
+      "citations": [
+        "MOT-STD-01/deductible"
+      ]
+    },
+    {
+      "title": "Own damage cover",
+      "text": "Accidental external damage to the insured private car is covered up to the insured declared value (IDV), subject to exclusions and deductible.",
+      "citations": [
+        "MOT-STD-01/own_damage"
+      ]
+    },
+    {
+      "title": "Exclusions",
+      "text": "Mechanical breakdown, wear and tear, and damage while driving without a valid licence are excluded. Do not infer a breach without supporting evidence.",
+      "citations": [
+        "MOT-STD-01/exclusions"
+      ]
+    },
+    {
+      "title": "Recorded incident",
+      "text": "Collision in Visakhapatnam. No liability determination recorded.",
+      "citations": [
+        "CLM-2026-0001/incident"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "MOT-STD-01/documents",
+      "title": "Required documents",
+      "text": "Signed claim form, valid driving licence, registration certificate, repair estimate and incident photos are required. A police report is required for theft or third-party injury.",
+      "kind": "documents",
+      "pipeline": "policy",
+      "relevance": 0.272
+    },
+    {
+      "id": "CLM-2026-0001/documents",
+      "title": "Document register",
+      "text": "Received: claim form, driving licence, registration, repair estimate. Documents not listed have not been received.",
+      "kind": "documents",
+      "pipeline": "claims",
+      "relevance": 0.319
+    },
+    {
+      "id": "MOT-STD-01/notification",
+      "title": "Notification",
+      "text": "Notify the insurer within 48 hours of discovering an accident. Late notification requires manual review; it does not automatically determine the outcome.",
+      "kind": "notification",
+      "pipeline": "policy",
+      "relevance": null
+    },
+    {
+      "id": "CLM-2026-0001/incident",
+      "title": "Incident and notification",
+      "text": "Collision reported in Visakhapatnam. Incident at 2026-11-11T10:30:00+05:30; notification at 2026-11-12T06:30:00+05:30. No determination of liability recorded.",
+      "kind": "incident",
+      "pipeline": "claims",
+      "relevance": 0.207
+    },
+    {
+      "id": "CLM-2026-0001/estimate",
+      "title": "Repair estimate",
+      "text": "Workshop estimate INR 285000; vehicle IDV INR 660000. Estimate is provisional, not an approved payment.",
+      "kind": "estimate",
+      "pipeline": "claims",
+      "relevance": 0.165
+    },
+    {
+      "id": "MOT-STD-01/settlement",
+      "title": "Assessment",
+      "text": "Repair estimates are not final invoices. A surveyor assessment is required for estimates above ₹50,000. Final settlement is subject to human review.",
+      "kind": "settlement",
+      "pipeline": "policy",
+      "relevance": 0.207
+    },
+    {
+      "id": "MOT-STD-01/deductible",
+      "title": "Deductible",
+      "text": "A compulsory deductible of ₹2,000 applies to each admissible own-damage event.",
+      "kind": "deductible",
+      "pipeline": "policy",
+      "relevance": null
+    },
+    {
+      "id": "MOT-STD-01/own_damage",
+      "title": "Own damage cover",
+      "text": "Accidental external damage to the insured private car is covered up to the insured declared value (IDV), subject to exclusions and deductible.",
+      "kind": "own_damage",
+      "pipeline": "policy",
+      "relevance": 0.173
+    },
+    {
+      "id": "MOT-STD-01/exclusions",
+      "title": "Exclusions",
+      "text": "Mechanical breakdown, wear and tear, and damage while driving without a valid licence are excluded. Do not infer a breach without supporting evidence.",
+      "kind": "exclusions",
+      "pipeline": "policy",
+      "relevance": 0.168
+    }
+  ],
+  "message": "Review findings are based on the cited synthetic records. No approval, rejection or payment recommendation is made.",
+  "model_summary": null,
+  "diagnostics": {
+    "mode": "offline_rules",
+    "context_bytes": 2512,
+    "context_budget_bytes": 8500,
+    "model_context_before_bytes": 4043,
+    "model_context_after_bytes": 3132,
+    "context_truncated": false,
+    "exact_lookup_count": 2,
+    "pipelines": {
+      "policy": {
+        "top_k": 4,
+        "candidates": 6,
+        "returned": 4,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "mode": "offline_lexical"
+      },
+      "claims": {
+        "top_k": 4,
+        "candidates": 3,
+        "returned": 3,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "mode": "offline_lexical"
+      }
+    },
+    "provider_usage": null,
+    "embedding_tokens": null,
+    "provider_fallback": false,
+    "history_used": false
+  },
+  "review_only": true
+}

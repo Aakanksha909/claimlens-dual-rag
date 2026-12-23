@@ -1,0 +1,646 @@
+{
+  "dataset_version": "2026-demo-v1",
+  "synthetic": true,
+  "policies": [
+    {
+      "id": "MOT-STD-01",
+      "name": "Motor Standard",
+      "sections": [
+        {
+          "id": "MOT-STD-01/own_damage",
+          "key": "own_damage",
+          "title": "Own damage cover",
+          "text": "Accidental external damage to the insured private car is covered up to the insured declared value (IDV), subject to exclusions and deductible."
+        },
+        {
+          "id": "MOT-STD-01/deductible",
+          "key": "deductible",
+          "title": "Deductible",
+          "text": "A compulsory deductible of ₹2,000 applies to each admissible own-damage event."
+        },
+        {
+          "id": "MOT-STD-01/documents",
+          "key": "documents",
+          "title": "Required documents",
+          "text": "Signed claim form, valid driving licence, registration certificate, repair estimate and incident photos are required. A police report is required for theft or third-party injury."
+        },
+        {
+          "id": "MOT-STD-01/exclusions",
+          "key": "exclusions",
+          "title": "Exclusions",
+          "text": "Mechanical breakdown, wear and tear, and damage while driving without a valid licence are excluded. Do not infer a breach without supporting evidence."
+        },
+        {
+          "id": "MOT-STD-01/notification",
+          "key": "notification",
+          "title": "Notification",
+          "text": "Notify the insurer within 48 hours of discovering an accident. Late notification requires manual review; it does not automatically determine the outcome."
+        },
+        {
+          "id": "MOT-STD-01/settlement",
+          "key": "settlement",
+          "title": "Assessment",
+          "text": "Repair estimates are not final invoices. A surveyor assessment is required for estimates above ₹50,000. Final settlement is subject to human review."
+        }
+      ],
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-12-31",
+      "deductible": 2000,
+      "notice_hours": 48,
+      "surveyor_threshold": 50000,
+      "required": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "incident_photos"
+      ],
+      "conditional_documents": {
+        "theft": [
+          "police_report"
+        ],
+        "third_party_injury": [
+          "police_report"
+        ]
+      }
+    },
+    {
+      "id": "MOT-PLUS-02",
+      "name": "Motor Plus",
+      "sections": [
+        {
+          "id": "MOT-PLUS-02/own_damage",
+          "key": "own_damage",
+          "title": "Own damage cover",
+          "text": "Accidental external damage to the insured private car is covered up to the insured declared value (IDV), subject to exclusions and deductible."
+        },
+        {
+          "id": "MOT-PLUS-02/deductible",
+          "key": "deductible",
+          "title": "Deductible",
+          "text": "A compulsory deductible of ₹1,000 applies to each admissible own-damage event."
+        },
+        {
+          "id": "MOT-PLUS-02/documents",
+          "key": "documents",
+          "title": "Required documents",
+          "text": "Signed claim form, valid driving licence, registration certificate, repair estimate and incident photos are required. A police report is required for theft or third-party injury."
+        },
+        {
+          "id": "MOT-PLUS-02/exclusions",
+          "key": "exclusions",
+          "title": "Exclusions",
+          "text": "Mechanical breakdown, wear and tear, and damage while driving without a valid licence are excluded. Do not infer a breach without supporting evidence."
+        },
+        {
+          "id": "MOT-PLUS-02/notification",
+          "key": "notification",
+          "title": "Notification",
+          "text": "Notify the insurer within 72 hours of discovering an accident. Late notification requires manual review; it does not automatically determine the outcome."
+        },
+        {
+          "id": "MOT-PLUS-02/settlement",
+          "key": "settlement",
+          "title": "Assessment",
+          "text": "Repair estimates are not final invoices. A surveyor assessment is required for estimates above ₹75,000. Final settlement is subject to human review."
+        },
+        {
+          "id": "MOT-PLUS-02/roadside",
+          "key": "roadside",
+          "title": "Roadside assistance",
+          "text": "Towing expenses up to ₹3,000 per incident are eligible for review when supported by a towing receipt."
+        }
+      ],
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-12-31",
+      "deductible": 1000,
+      "notice_hours": 72,
+      "surveyor_threshold": 75000,
+      "required": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "incident_photos"
+      ],
+      "conditional_documents": {
+        "theft": [
+          "police_report"
+        ],
+        "third_party_injury": [
+          "police_report"
+        ]
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-2026-0001",
+      "policy_id": "MOT-STD-01",
+      "city": "Visakhapatnam",
+      "incident_type": "collision",
+      "incident_at": "2026-11-11T10:30:00+05:30",
+      "reported_at": "2026-11-12T06:30:00+05:30",
+      "estimate_inr": 285000,
+      "idv_inr": 660000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate"
+      ],
+      "status": "Awaiting review",
+      "records": [
+        {
+          "id": "CLM-2026-0001/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Visakhapatnam. Incident at 2026-11-11T10:30:00+05:30; notification at 2026-11-12T06:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0001/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 285000; vehicle IDV INR 660000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0001/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate. Documents not listed have not been received."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0002",
+      "policy_id": "MOT-PLUS-02",
+      "city": "Pune",
+      "incident_type": "collision",
+      "incident_at": "2026-11-12T10:30:00+05:30",
+      "reported_at": "2026-11-12T22:30:00+05:30",
+      "estimate_inr": 42000,
+      "idv_inr": 670000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "incident_photos",
+        "surveyor_report",
+        "repair_invoice"
+      ],
+      "status": "Awaiting review",
+      "records": [
+        {
+          "id": "CLM-2026-0002/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Pune. Incident at 2026-11-12T10:30:00+05:30; notification at 2026-11-12T22:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0002/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 42000; vehicle IDV INR 670000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0002/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate, incident photos, surveyor report, repair invoice. Documents not listed have not been received."
+        },
+        {
+          "id": "CLM-2026-0002/surveyor",
+          "kind": "surveyor",
+          "title": "Surveyor observation",
+          "text": "Surveyor recorded visible damage; repair scope is subject to assessment. No final approval recorded."
+        },
+        {
+          "id": "CLM-2026-0002/invoice",
+          "kind": "invoice",
+          "title": "Workshop invoice",
+          "text": "Final invoice received for INR 40500. Payment not recorded."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0003",
+      "policy_id": "MOT-STD-01",
+      "city": "Hyderabad",
+      "incident_type": "collision",
+      "incident_at": "2026-11-13T10:30:00+05:30",
+      "reported_at": "2026-11-15T22:30:00+05:30",
+      "estimate_inr": 96000,
+      "idv_inr": 680000,
+      "documents": [
+        "claim_form",
+        "registration",
+        "repair_estimate",
+        "incident_photos"
+      ],
+      "status": "Evidence collection",
+      "records": [
+        {
+          "id": "CLM-2026-0003/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Hyderabad. Incident at 2026-11-13T10:30:00+05:30; notification at 2026-11-15T22:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0003/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 96000; vehicle IDV INR 680000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0003/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, registration, repair estimate, incident photos. Documents not listed have not been received."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0004",
+      "policy_id": "MOT-PLUS-02",
+      "city": "Chennai",
+      "incident_type": "collision",
+      "incident_at": "2026-11-14T10:30:00+05:30",
+      "reported_at": "2026-11-17T18:30:00+05:30",
+      "estimate_inr": 68000,
+      "idv_inr": 690000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate"
+      ],
+      "status": "Awaiting review",
+      "records": [
+        {
+          "id": "CLM-2026-0004/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Chennai. Incident at 2026-11-14T10:30:00+05:30; notification at 2026-11-17T18:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0004/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 68000; vehicle IDV INR 690000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0004/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate. Documents not listed have not been received."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0005",
+      "policy_id": "MOT-STD-01",
+      "city": "Coimbatore",
+      "incident_type": "collision",
+      "incident_at": "2026-11-15T10:30:00+05:30",
+      "reported_at": "2026-11-16T04:30:00+05:30",
+      "estimate_inr": 31500,
+      "idv_inr": 700000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "incident_photos",
+        "surveyor_report",
+        "repair_invoice"
+      ],
+      "status": "Awaiting review",
+      "records": [
+        {
+          "id": "CLM-2026-0005/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Coimbatore. Incident at 2026-11-15T10:30:00+05:30; notification at 2026-11-16T04:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0005/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 31500; vehicle IDV INR 700000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0005/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate, incident photos, surveyor report, repair invoice. Documents not listed have not been received."
+        },
+        {
+          "id": "CLM-2026-0005/surveyor",
+          "kind": "surveyor",
+          "title": "Surveyor observation",
+          "text": "Surveyor recorded visible damage; repair scope is subject to assessment. No final approval recorded."
+        },
+        {
+          "id": "CLM-2026-0005/invoice",
+          "kind": "invoice",
+          "title": "Workshop invoice",
+          "text": "Final invoice received for INR 30000. Payment not recorded."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0006",
+      "policy_id": "MOT-PLUS-02",
+      "city": "Ahmedabad",
+      "incident_type": "theft",
+      "incident_at": "2026-11-16T10:30:00+05:30",
+      "reported_at": "2026-11-17T16:30:00+05:30",
+      "estimate_inr": 124000,
+      "idv_inr": 710000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "incident_photos"
+      ],
+      "status": "Evidence collection",
+      "records": [
+        {
+          "id": "CLM-2026-0006/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Theft reported in Ahmedabad. Incident at 2026-11-16T10:30:00+05:30; notification at 2026-11-17T16:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0006/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 124000; vehicle IDV INR 710000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0006/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate, incident photos. Documents not listed have not been received."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0007",
+      "policy_id": "MOT-STD-01",
+      "city": "Bengaluru",
+      "incident_type": "collision",
+      "incident_at": "2026-11-17T10:30:00+05:30",
+      "reported_at": "2026-11-18T10:30:00+05:30",
+      "estimate_inr": 76000,
+      "idv_inr": 720000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "surveyor_report"
+      ],
+      "status": "Awaiting review",
+      "records": [
+        {
+          "id": "CLM-2026-0007/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Bengaluru. Incident at 2026-11-17T10:30:00+05:30; notification at 2026-11-18T10:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0007/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 76000; vehicle IDV INR 720000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0007/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate, surveyor report. Documents not listed have not been received."
+        },
+        {
+          "id": "CLM-2026-0007/surveyor",
+          "kind": "surveyor",
+          "title": "Surveyor observation",
+          "text": "Surveyor recorded visible damage; repair scope is subject to assessment. No final approval recorded."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0008",
+      "policy_id": "MOT-PLUS-02",
+      "city": "Kochi",
+      "incident_type": "third_party_injury",
+      "incident_at": "2026-11-18T10:30:00+05:30",
+      "reported_at": "2026-11-19T04:30:00+05:30",
+      "estimate_inr": 55000,
+      "idv_inr": 730000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "incident_photos",
+        "police_report"
+      ],
+      "status": "Awaiting review",
+      "records": [
+        {
+          "id": "CLM-2026-0008/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Third party injury reported in Kochi. Incident at 2026-11-18T10:30:00+05:30; notification at 2026-11-19T04:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0008/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 55000; vehicle IDV INR 730000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0008/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate, incident photos, police report. Documents not listed have not been received."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0009",
+      "policy_id": "MOT-STD-01",
+      "city": "Nagpur",
+      "incident_type": "collision",
+      "incident_at": "2026-11-19T10:30:00+05:30",
+      "reported_at": "2026-11-20T00:30:00+05:30",
+      "estimate_inr": 19000,
+      "idv_inr": 740000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "incident_photos",
+        "repair_invoice"
+      ],
+      "status": "Evidence collection",
+      "records": [
+        {
+          "id": "CLM-2026-0009/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Nagpur. Incident at 2026-11-19T10:30:00+05:30; notification at 2026-11-20T00:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0009/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 19000; vehicle IDV INR 740000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0009/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate, incident photos, repair invoice. Documents not listed have not been received."
+        },
+        {
+          "id": "CLM-2026-0009/invoice",
+          "kind": "invoice",
+          "title": "Workshop invoice",
+          "text": "Final invoice received for INR 17500. Payment not recorded."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0010",
+      "policy_id": "MOT-PLUS-02",
+      "city": "Jaipur",
+      "incident_type": "collision",
+      "incident_at": "2026-11-20T10:30:00+05:30",
+      "reported_at": "2026-11-22T12:30:00+05:30",
+      "estimate_inr": 152000,
+      "idv_inr": 750000,
+      "documents": [
+        "claim_form",
+        "registration",
+        "repair_estimate",
+        "incident_photos",
+        "surveyor_report"
+      ],
+      "status": "Awaiting review",
+      "records": [
+        {
+          "id": "CLM-2026-0010/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Jaipur. Incident at 2026-11-20T10:30:00+05:30; notification at 2026-11-22T12:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0010/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 152000; vehicle IDV INR 750000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0010/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, registration, repair estimate, incident photos, surveyor report. Documents not listed have not been received."
+        },
+        {
+          "id": "CLM-2026-0010/surveyor",
+          "kind": "surveyor",
+          "title": "Surveyor observation",
+          "text": "Surveyor recorded visible damage; repair scope is subject to assessment. No final approval recorded."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0011",
+      "policy_id": "MOT-STD-01",
+      "city": "Surat",
+      "incident_type": "collision",
+      "incident_at": "2026-11-21T10:30:00+05:30",
+      "reported_at": "2026-11-21T22:30:00+05:30",
+      "estimate_inr": 87000,
+      "idv_inr": 760000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "incident_photos"
+      ],
+      "status": "Awaiting review",
+      "records": [
+        {
+          "id": "CLM-2026-0011/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Surat. Incident at 2026-11-21T10:30:00+05:30; notification at 2026-11-21T22:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0011/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 87000; vehicle IDV INR 760000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0011/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate, incident photos. Documents not listed have not been received."
+        }
+      ]
+    },
+    {
+      "id": "CLM-2026-0012",
+      "policy_id": "MOT-PLUS-02",
+      "city": "Bhubaneswar",
+      "incident_type": "collision",
+      "incident_at": "2026-11-22T10:30:00+05:30",
+      "reported_at": "2026-11-23T10:30:00+05:30",
+      "estimate_inr": 36000,
+      "idv_inr": 770000,
+      "documents": [
+        "claim_form",
+        "driving_licence",
+        "registration",
+        "repair_estimate",
+        "incident_photos",
+        "repair_invoice"
+      ],
+      "status": "Evidence collection",
+      "records": [
+        {
+          "id": "CLM-2026-0012/incident",
+          "kind": "incident",
+          "title": "Incident and notification",
+          "text": "Collision reported in Bhubaneswar. Incident at 2026-11-22T10:30:00+05:30; notification at 2026-11-23T10:30:00+05:30. No determination of liability recorded."
+        },
+        {
+          "id": "CLM-2026-0012/estimate",
+          "kind": "estimate",
+          "title": "Repair estimate",
+          "text": "Workshop estimate INR 36000; vehicle IDV INR 770000. Estimate is provisional, not an approved payment."
+        },
+        {
+          "id": "CLM-2026-0012/documents",
+          "kind": "documents",
+          "title": "Document register",
+          "text": "Received: claim form, driving licence, registration, repair estimate, incident photos, repair invoice. Documents not listed have not been received."
+        },
+        {
+          "id": "CLM-2026-0012/invoice",
+          "kind": "invoice",
+          "title": "Workshop invoice",
+          "text": "Final invoice received for INR 34500. Payment not recorded."
+        }
+      ]
+    }
+  ]
+}

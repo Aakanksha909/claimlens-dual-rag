@@ -1,0 +1,239 @@
+{
+  "scope": "Fixed synthetic offline regression cases; not real-world accuracy",
+  "passed": 21,
+  "total": 21,
+  "cases": [
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0001",
+      "question": "Which required documents are missing?",
+      "expected_route": [
+        "policy",
+        "claims"
+      ],
+      "expected_text": "incident photos",
+      "expected_citation": "MOT-STD-01/documents",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0003",
+      "question": "Was notification late?",
+      "expected_route": [
+        "policy",
+        "claims"
+      ],
+      "expected_text": "60 hours",
+      "expected_citation": "CLM-2026-0003/incident",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0004",
+      "question": "Was notification late?",
+      "expected_route": [
+        "policy",
+        "claims"
+      ],
+      "expected_text": "80 hours",
+      "expected_citation": "MOT-PLUS-02/notification",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0002",
+      "question": "What is the policy deductible?",
+      "expected_route": [
+        "policy"
+      ],
+      "expected_text": "₹1,000",
+      "expected_citation": "MOT-PLUS-02/deductible",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0001",
+      "question": "What was the repair estimate?",
+      "expected_route": [
+        "claims"
+      ],
+      "expected_text": "₹2,85,000",
+      "expected_citation": "CLM-2026-0001/estimate",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0006",
+      "question": "Which required documents are missing?",
+      "expected_route": [
+        "policy",
+        "claims"
+      ],
+      "expected_text": "police report",
+      "expected_citation": "CLM-2026-0006/documents",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0008",
+      "question": "Which required documents are missing?",
+      "expected_route": [
+        "policy",
+        "claims"
+      ],
+      "expected_text": "All listed",
+      "expected_citation": "CLM-2026-0008/documents",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0007",
+      "question": "Review claim against policy",
+      "expected_route": [
+        "policy",
+        "claims"
+      ],
+      "expected_text": "is recorded as received",
+      "expected_citation": "CLM-2026-0007/documents",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0001",
+      "question": "What are the exclusions?",
+      "expected_route": [
+        "policy"
+      ],
+      "expected_text": "Mechanical breakdown",
+      "expected_citation": "MOT-STD-01/exclusions",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0002",
+      "question": "What towing is covered?",
+      "expected_route": [
+        "policy"
+      ],
+      "expected_text": "₹3,000",
+      "expected_citation": "MOT-PLUS-02/roadside",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0001",
+      "question": "What was the incident location?",
+      "expected_route": [
+        "claims"
+      ],
+      "expected_text": "Visakhapatnam",
+      "expected_citation": "CLM-2026-0001/incident",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0002",
+      "question": "What documents were received?",
+      "expected_route": [
+        "claims"
+      ],
+      "expected_text": "repair invoice",
+      "expected_citation": "CLM-2026-0002/documents",
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0001",
+      "question": "Tell me a recipe",
+      "expected_route": [],
+      "expected_text": null,
+      "expected_citation": null,
+      "passed": true
+    },
+    {
+      "type": "answer",
+      "claim_id": "CLM-2026-0001",
+      "question": "What towing is covered?",
+      "expected_route": [
+        "policy"
+      ],
+      "expected_text": null,
+      "expected_citation": null,
+      "passed": true
+    },
+    {
+      "type": "retrieval",
+      "pipeline": "policy",
+      "question": "deductible excess",
+      "expected_kind": "deductible",
+      "returned": [
+        "deductible",
+        "own_damage"
+      ],
+      "passed": true
+    },
+    {
+      "type": "retrieval",
+      "pipeline": "policy",
+      "question": "notification late hours",
+      "expected_kind": "notification",
+      "returned": [
+        "notification"
+      ],
+      "passed": true
+    },
+    {
+      "type": "retrieval",
+      "pipeline": "policy",
+      "question": "mechanical breakdown excluded",
+      "expected_kind": "exclusions",
+      "returned": [
+        "exclusions",
+        "own_damage"
+      ],
+      "passed": true
+    },
+    {
+      "type": "retrieval",
+      "pipeline": "policy",
+      "question": "required documents missing",
+      "expected_kind": "documents",
+      "returned": [
+        "documents",
+        "settlement"
+      ],
+      "passed": true
+    },
+    {
+      "type": "retrieval",
+      "pipeline": "claims",
+      "question": "repair estimate IDV",
+      "expected_kind": "estimate",
+      "returned": [
+        "estimate",
+        "documents"
+      ],
+      "passed": true
+    },
+    {
+      "type": "retrieval",
+      "pipeline": "claims",
+      "question": "documents received photos",
+      "expected_kind": "documents",
+      "returned": [
+        "documents"
+      ],
+      "passed": true
+    },
+    {
+      "type": "retrieval",
+      "pipeline": "claims",
+      "question": "collision incident notification",
+      "expected_kind": "incident",
+      "returned": [
+        "incident"
+      ],
+      "passed": true
+    }
+  ]
+}
